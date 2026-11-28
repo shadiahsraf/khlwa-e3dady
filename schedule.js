@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var TZ = 'Africa/Cairo';
-  var START = '2026-10-30'; // اليوم الأول — ثابت
+  var START = '2026-11-27'; // اليوم الأول — ثابت
   var fmt = new Intl.DateTimeFormat('en-GB', {
     timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'

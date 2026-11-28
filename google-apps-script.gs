@@ -1,5 +1,5 @@
 /**
- * خلوة شهر 11 — Google Apps Script (Web App)
+ * خلوة شهر 12 — Google Apps Script (Web App)
  * - doGet?action=time  → وقت الخادم بتوقيت مصر (لحساب اليوم الحالي)
  * - doPost             → استقبال إجابات الطالب والتحقق منها وتسجيلها في Google Sheet
  *
@@ -11,7 +11,7 @@ var CONFIG = {
   // اتركه فارغاً إذا فتحت Apps Script من داخل الـSheet (Extensions → Apps Script).
   // أو ضع هنا ID الجدول (الجزء بين /d/ و /edit في رابط الـSheet).
   SPREADSHEET_ID: '',
-  START_DATE: '2026-10-30',     // اليوم الأول — لازم يطابق الموقع
+  START_DATE: '2026-11-27',     // اليوم الأول — لازم يطابق الموقع
   TOTAL_DAYS: 28,
   TIMEZONE: 'Africa/Cairo',
   ALLOW_PAST_DAYS: false,       // false = ارفض أي يوم انتهى (حسب توقيت مصر على الخادم)
@@ -70,7 +70,7 @@ function doGet(e) {
     return json_({ ok: true, epochMs: now.getTime(), cairoDate: cairoDate_(now), cairoTime: cairoStamp_(now),
       dayNumber: dayNumberFor_(cairoDate_(now)), totalDays: CONFIG.TOTAL_DAYS });
   }
-  return json_({ ok: true, service: 'retreat-11', message: 'الخدمة شغالة.' });
+  return json_({ ok: true, service: 'retreat-12', message: 'الخدمة شغالة.' });
 }
 
 /* ---------------- POST ---------------- */
@@ -146,7 +146,7 @@ function doPost(e) {
 }
 
 /* ---------------- اختبار يدوي من محرر Apps Script ---------------- */
-// يرسل تسليم تجريبي لليوم الحالي (يعمل فقط بين ٣٠ أكتوبر و٢٦ نوفمبر ٢٠٢٦ بتوقيت مصر). احذف الصف التجريبي بعدها.
+// يرسل تسليم تجريبي لليوم الحالي (يعمل فقط بين ٢٧ نوفمبر و٢٤ ديسمبر ٢٠٢٦ بتوقيت مصر). احذف الصف التجريبي بعدها.
 function testSubmit() {
   var day = dayNumberFor_(cairoDate_());
   var payload = { action: 'submit', submissionId: 'TEST' + Utilities.getUuid().replace(/-/g, '').slice(0, 20),

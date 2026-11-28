@@ -1,6 +1,6 @@
-# خلوة شهر 11 — Interactive Retreat Website
+# خلوة شهر 12 — Interactive Retreat Website
 
-A static Arabic (RTL) website for preparatory-school students: one retreat day per calendar day (Egypt time), starting **30 Oct 2026**, with answers saved to **your** Google Sheet through Google Apps Script. No frameworks, no paid backend.
+A static Arabic (RTL) website for preparatory-school students: one retreat day per calendar day (Egypt time), starting **27 Nov 2026**, with answers saved to **your** Google Sheet through Google Apps Script. No frameworks, no paid backend.
 
 ## Files
 
@@ -9,18 +9,18 @@ A static Arabic (RTL) website for preparatory-school students: one retreat day p
 | `index.html`, `style.css` | Page shell and design |
 | `script.js` | App logic. **The only place you edit: `CONFIG.APPS_SCRIPT_URL`** |
 | `schedule.js` | Date logic (Egypt time) – shared with the Node tests |
-| `retreat-data.js` | All 28 days extracted from the Month 11 PDF |
+| `retreat-data.js` | All 28 days extracted from the Month 12 PDF |
 | `google-apps-script.gs` | Backend (paste into Apps Script) |
 | `schedule.test.js` | Automated tests |
 
-Schedule: Day 1 = 30 Oct 2026 … Day 28 = 26 Nov 2026. Before 30 Oct the site shows a countdown; after 26 Nov a completion screen with the booklet's closing message.
+Schedule: Day 1 = 27 Nov 2026 … Day 28 = 24 Dec 2026. Before 27 Nov the site shows a countdown; after 24 Dec a completion screen with the booklet's closing message.
 
 ---
 
 ## Connect to your Google Sheet (step by step)
 
 1. **Create the Sheet.** Go to <https://sheets.google.com> → *Blank spreadsheet*.
-2. **Name it** (top-left), e.g. `خلوة شهر 11 – الإجابات`. You do **not** need to create the tabs by hand; step 6 creates `Responses` and `Answers`.
+2. **Name it** (top-left), e.g. `خلوة شهر 12 – الإجابات`. You do **not** need to create the tabs by hand; step 6 creates `Responses` and `Answers`.
 3. **Open Apps Script:** *Extensions → Apps Script*. A new project opens, bound to this Sheet.
 4. **Paste the code:** delete everything in `Code.gs`, paste the full contents of `google-apps-script.gs`, press **Save** (💾).
 5. **Settings.** At the top of the script, `CONFIG`:
@@ -36,7 +36,7 @@ Schedule: Day 1 = 30 Oct 2026 … Day 28 = 26 Nov 2026. Before 30 Oct the site s
 10. Click **Deploy** and **copy the Web app URL** (ends with `/exec`). *Not* the `/dev` test URL.
 11. **Put it in the website:** open `script.js`, find
     `APPS_SCRIPT_URL: 'PASTE_YOUR_WEB_APP_URL_HERE'` and replace it with your URL.
-12. **Test.** Open the Sheet URL in a browser: add `?action=time` to the Web app URL — you should see JSON with `"ok":true` and Cairo time. Then (between 30 Oct – 26 Nov 2026) open the site, enter a name, finish one day, submit, and check that a row appears in `Responses` and one row per question in `Answers`. You can also run `testSubmit` from the Apps Script editor (then delete the test row). Before 30 Oct, `testSubmit` correctly returns `NOT_STARTED`.
+12. **Test.** Open the Sheet URL in a browser: add `?action=time` to the Web app URL — you should see JSON with `"ok":true` and Cairo time. Then (between 27 Nov – 24 Dec 2026) open the site, enter a name, finish one day, submit, and check that a row appears in `Responses` and one row per question in `Answers`. You can also run `testSubmit` from the Apps Script editor (then delete the test row). Before 27 Nov, `testSubmit` correctly returns `NOT_STARTED`.
 13. **Troubleshooting** — see below.
 14. **After you change the script** you must publish a new version: *Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy*. The URL stays the same. Saving the code alone does **not** update the live Web app. (*New deployment* creates a different URL — then update `script.js` too.)
 

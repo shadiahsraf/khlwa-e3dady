@@ -1,4 +1,4 @@
-/* خلوة شهر 11 — script.js
+/* خلوة شهر 12 — script.js
    يعتمد على: schedule.js (التاريخ) و retreat-data.js (المحتوى). */
 'use strict';
 
@@ -24,10 +24,10 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 };
-const K_PROFILE = 'retreat11.profile';
+const K_PROFILE = 'retreat12.profile';
 
 /* ---------- الحالة ---------- */
-let profile = LS.get(K_PROFILE) || LS.get('retreat10.profile');
+let profile = LS.get(K_PROFILE) || LS.get('retreat11.profile') || LS.get('retreat10.profile');
 if (profile && !LS.get(K_PROFILE)) LS.set(K_PROFILE, profile);
 let view = 'welcome';        // welcome | retreat
 let editingProfile = false;
@@ -87,10 +87,10 @@ function renderCal(n) {
 /* ---------- مفاتيح الجهاز ---------- */
 const normName = s => String(s || '').replace(/\s+/g, ' ').trim();
 const skey = id => id + ':' + normName(profile && profile.name) + ':' + (profile && profile.grade);
-const getSub = id => LS.get('retreat11.sub.' + skey(id));
-const getDraft = id => LS.get('retreat11.draft.' + skey(id)) || {};
+const getSub = id => LS.get('retreat12.sub.' + skey(id));
+const getDraft = id => LS.get('retreat12.draft.' + skey(id)) || {};
 function getSid(id) {
-  const k = 'retreat11.sid.' + skey(id);
+  const k = 'retreat12.sid.' + skey(id);
   let v = LS.get(k);
   if (!v) {
     const a = new Uint8Array(20); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
@@ -194,7 +194,7 @@ function tickCountdown() {
   $('#cdS').textContent = ar(t % 60);
 }
 function finishedHTML() {
-  return `<section class="card center"><h2>🎉 خلصت خلوة شهر 11</h2>
+  return `<section class="card center"><h2>🎉 خلصت خلوة شهر 12</h2>
     <p>كملت ${ar(TOTAL)} يوم مع كلمة ربنا. ربنا يبارك حياتك.</p></section>
     <section class="card sec sec-pray"><p class="pre">${esc(DATA.closingMessage)}</p></section>`;
 }
@@ -290,7 +290,7 @@ function saveDraft(day, f) {
     if (!e.name) return;
     if (e.type === 'radio') { if (e.checked) o[e.name] = e.value; } else o[e.name] = e.value;
   });
-  LS.set('retreat11.draft.' + skey(day.dayId), o);
+  LS.set('retreat12.draft.' + skey(day.dayId), o);
 }
 function restoreDraft(day, f) {
   const d = getDraft(day.dayId);
@@ -358,8 +358,8 @@ async function send() {
       return fail('مقدرناش نتأكد إن الإجابات وصلت (النت ضعيف أو الخادم مش بيرد). ماتقلقش، دوس «حاول تاني» — مش هيتسجل مرتين.');
     } finally { clearTimeout(to); }
     if (j && j.ok === true) {
-      LS.set('retreat11.sub.' + skey(dayId), { sid: payload.submissionId, at: j.timestamp || null });
-      LS.del('retreat11.draft.' + skey(dayId));
+      LS.set('retreat12.sub.' + skey(dayId), { sid: payload.submissionId, at: j.timestamp || null });
+      LS.del('retreat12.draft.' + skey(dayId));
       sending = false; dlg.close(); render(); window.scrollTo(0, 0); return;
     }
     if (j && ['DAY_CLOSED', 'FUTURE_DAY', 'NOT_STARTED', 'FINISHED'].includes(j.code)) { sending = false; dlg.close(); await syncTime(); render(); alert(j.message || 'الخلوة دي مش متاحة دلوقتي.'); return; }
